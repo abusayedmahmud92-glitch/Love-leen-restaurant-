@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Love Leen Bangla Restaurant | লাভ লিন বাংলা রেস্টুরেন্ট — Uttara, Dhaka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --e950:#07241c; --e900:#0d3b2e; --e800:#134e3d; --terra:#c84b31; --orange:#e06d3b;
+      --gold:#d4af37; --goldl:#edd277; --cream:#faf6f0; --creamd:#f1e9dc; --white:#fffdf9;
+      --dark:#1d2420; --muted:#5b635e; --bdr:#e4d9c8; --sh:0 10px 28px rgba(13,59,46,.09); --tr:all .24s ease;
+    }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; font-size:16px; overflow-x:clip; }
+    body { font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif; background:var(--cream); color:var(--dark); line-height:1.6; overflow-x:clip; }
+    .bn { font-family:'Hind Siliguri',sans-serif; }
+    h1,h2,h3,h4 { font-family:'Playfair Display','Hind Siliguri',serif; line-height:1.22; }
+    a { color:inherit; text-decoration:none; }
+    img { display:block; max-width:100%; }
+    button,input,select,textarea { font-family:inherit; }
+    .container { width:100%; max-width:1220px; margin:0 auto; padding:0 clamp(14px, 3vw, 24px); }
+    .jamdani { height:6px; background:repeating-linear-gradient(135deg,var(--e900) 0 12px,var(--gold) 12px 16px,var(--terra) 16px 28px,var(--gold) 28px 32px); }
+
+    /* Top Bar & Responsive Sticky Navbar */
+    .top-bar { background:var(--e950); color:#e8e1d5; font-size:.83rem; padding:7px 0; border-bottom:1px solid rgba(212,175,55,.2); }
+    .top-bar-in { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 16px; }
+    .navbar { position:sticky; top:0; z-index:900; background:rgba(250,246,240,.96); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--bdr); }
+    .nav-in { display:flex; align-items:center; justify-content:space-between; padding:10px 0; gap:12px; }
+    .brand { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
+    .emblem { width:42px; height:42px; border-radius:11px; background:var(--e900); border:2px solid var(--gold); display:grid; place-items:center; font-size:1.25rem; flex-shrink:0; }
+    .brand-text { min-width:0; }
+    .brand-en { font-family:'Playfair Display',serif; font-weight:800; font-size:clamp(.96rem, 2.2vw, 1.15rem); color:var(--e900); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .brand-bn { font-family:'Hind Siliguri',sans-serif; font-weight:600; font-size:clamp(.76rem, 1.8vw, .88rem); color:var(--terra); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .nav-links { display:flex; gap:20px; list-style:none; font-weight:600; font-size:.94rem; color:var(--e900); flex-shrink:0; }
+    .nav-links a { padding:4px 0; transition:var(--tr); }
+    .nav-links a:hover { color:var(--terra); }
+    .nav-acts { display:flex; gap:9px; flex-shrink:0; }
+
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 20px; border-radius:999px; font-weight:700; font-size:.9rem; border:none; cursor:pointer; transition:var(--tr); white-space:nowrap; min-height:40px; }
+    .btn-pri { background:linear-gradient(135deg,var(--terra),var(--orange)); color:#fff; box-shadow:0 7px 18px rgba(200,75,49,.26); }
+    .btn-pri:hover { transform:translateY(-2px); }
+    .btn-em { background:var(--e900); color:var(--white); border:1px solid rgba(212,175,55,.4); }
+    .btn-em:hover { background:var(--e800); transform:translateY(-2px); }
+    .btn-gold { background:var(--gold); color:var(--e950); }
+    .btn-out { background:rgba(255,255,255,.1); color:#fff; border:1.5px solid rgba(212,175,55,.75); }
+    .btn-sm { padding:6px 12px; font-size:.78rem; border-radius:8px; min-height:32px; }
+    .btn-danger { background:#b91c1c; color:#fff; }
+    .btn-danger:hover { background:#991b1b; }
+    .burger { display:none; background:var(--e900); color:#fff; border:none; width:42px; height:42px; border-radius:10px; font-size:1.25rem; cursor:pointer; flex-shrink:0; }
+    .m-menu { display:none; background:var(--white); border-bottom:1px solid var(--bdr); padding:14px 18px 20px; }
+    .m-menu.open { display:block; }
+    .m-menu ul { list-style:none; display:grid; gap:10px; margin-bottom:14px; font-weight:600; color:var(--e900); }
+    .m-menu a.ml { display:block; padding:6px 0; }
+
+    /* Hero */
+    .hero { background:radial-gradient(circle at 80% 20%,rgba(200,75,49,.26),transparent 45%),linear-gradient(125deg,var(--e950),var(--e900) 60%,#164838); color:#fff; padding:clamp(38px, 6vw, 66px) 0 clamp(46px, 7vw, 76px); }
+    .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(24px, 4vw, 42px); align-items:center; }
+    .hero-grid > * { min-width:0; }
+    .badge { display:inline-flex; flex-wrap:wrap; gap:6px 10px; background:rgba(212,175,55,.15); border:1px solid rgba(212,175,55,.45); color:var(--goldl); padding:6px 14px; border-radius:999px; font-size:clamp(.76rem, 2vw, .84rem); font-weight:600; margin-bottom:14px; }
+    .hero h1 { font-size:clamp(1.85rem, 4.2vw, 3.2rem); margin-bottom:8px; }
+    .hero-bn { font-size:clamp(1.15rem, 2.5vw, 1.75rem); font-weight:700; color:var(--goldl); margin-bottom:12px; }
+    .hero p { color:#e2dcd0; max-width:560px; margin-bottom:20px; font-size:clamp(.94rem, 1.8vw, 1.04rem); }
+    .pills { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+    .pill { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); padding:8px 14px; border-radius:10px; font-size:.86rem; }
+    .ctas { display:flex; flex-wrap:wrap; gap:12px; }
+    .ctas .btn { padding:12px 24px; font-size:.95rem; }
+    .hero-vis { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .hcard { position:relative; border-radius:14px; overflow:hidden; border:2px solid rgba(212,175,55,.45); background:var(--e800); min-width:0; }
+    .hcard.tall { grid-row:span 2; height:clamp(210px, 32vw, 304px); }
+    .hcard.short { height:clamp(99px, 15.2vw, 146px); }
+    .hcard img { width:100%; height:100%; object-fit:cover; object-position:center; image-rendering:-webkit-optimize-contrast; }
+    .hlbl { position:absolute; inset:auto 0 0 0; padding:7px 10px; background:rgba(7,36,28,.88); font-size:clamp(.72rem, 1.5vw, .82rem); font-weight:700; border-top:1px solid rgba(212,175,55,.35); }
+    .hlbl span { display:block; font-size:clamp(.66rem, 1.3vw, .74rem); color:var(--goldl); }
+    .rfloat { position:absolute; bottom:-12px; left:-12px; background:var(--white); color:var(--dark); padding:8px 13px; border-radius:12px; border:2px solid var(--gold); box-shadow:var(--sh); display:flex; align-items:center; gap:9px; z-index:4; }
+    .rscore { background:var(--e900); color:var(--goldl); font-weight:800; padding:5px 9px; border-radius:8px; font-size:.95rem; }
+
+    /* Adaptive Sections & Menu Grid */
+    section { padding:clamp(44px, 6vw, 68px) 0; }
+    .sec-hdr { text-align:center; max-width:700px; margin:0 auto clamp(22px, 3.5vw, 32px); }
+    .kicker { color:var(--terra); font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.11em; display:block; margin-bottom:6px; }
+    .sec-hdr h2 { font-size:clamp(1.65rem, 3.2vw, 2.45rem); color:var(--e900); margin-bottom:8px; }
+    .sec-hdr p { color:var(--muted); font-size:clamp(.92rem, 1.6vw, 1rem); }
+    .notice { background:rgba(200,75,49,.09); border:1px solid rgba(200,75,49,.28); border-left:5px solid var(--terra); padding:12px 16px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; font-size:.9rem; }
+    .search-wrap { max-width:480px; width:100%; margin:0 auto 14px; }
+    .search-wrap input { width:100%; padding:11px 18px; border-radius:999px; border:1.5px solid var(--bdr); background:var(--white); font-size:1rem; }
+    .tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .tab { padding:8px 15px; border-radius:999px; border:1.5px solid var(--bdr); background:var(--white); color:var(--e900); font-weight:600; font-size:.85rem; cursor:pointer; min-height:38px; }
+    .tab.active { background:var(--e900); color:var(--goldl); border-color:var(--e900); }
+
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:clamp(14px, 2vw, 20px); }
+    .menu-item { background:var(--white); border:1px solid var(--bdr); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--sh); transition:var(--tr); min-width:0; }
+    .menu-item:hover { transform:translateY(-4px); border-color:var(--gold); }
+    .m-img { position:relative; width:100%; height:220px; background:var(--creamd); overflow:hidden; }
+    .m-img img { width:100%; height:100%; object-fit:cover; object-position:center; image-rendering:-webkit-optimize-contrast; transition:transform .35s ease; }
+    .menu-item:hover .m-img img { transform:scale(1.04); }
+    .m-meta-bar { display:flex; justify-content:space-between; align-items:center; padding:10px 14px 0; gap:8px; flex-wrap:wrap; }
+    .m-badge { background:rgba(13,59,46,.08); color:var(--e900); font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:999px; }
+    .m-price-tag { background:var(--terra); color:#fff; font-weight:800; font-size:.82rem; padding:3px 10px; border-radius:999px; }
+    .m-price-tag.live { background:var(--e900); color:var(--goldl); }
+    .m-body { padding:10px 15px 15px; display:flex; flex-direction:column; flex:1; }
+    .m-body h3 { font-size:1.06rem; color:var(--e900); margin-bottom:2px; }
+    .m-bn { font-size:.86rem; font-weight:600; color:var(--terra); margin-bottom:6px; }
+    .m-desc { font-size:.84rem; color:var(--muted); margin-bottom:12px; flex:1; }
+    .m-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px dashed var(--bdr); }
+    .m-foot .btn { padding:8px 14px; font-size:.81rem; min-height:36px; }
+
+    /* Reservation */
+    .res-sec { background:linear-gradient(180deg,var(--creamd),var(--cream)); }
+    .res-box { display:grid; grid-template-columns:.9fr 1.1fr; background:var(--white); border-radius:20px; overflow:hidden; border:1px solid var(--bdr); box-shadow:var(--sh); }
+    .res-box > * { min-width:0; }
+    .res-info { background:linear-gradient(155deg,var(--e950),var(--e800)); color:#fff; padding:clamp(24px, 3.5vw, 36px); display:flex; flex-direction:column; justify-content:space-between; gap:20px; }
+    .res-info h3 { font-size:clamp(1.45rem, 2.5vw, 1.8rem); color:var(--goldl); margin-bottom:10px; }
+    .res-info ul { list-style:none; display:grid; gap:10px; font-size:.91rem; color:#f3ede2; }
+    .call-card { background:rgba(255,255,255,.09); border:1px solid rgba(212,175,55,.4); padding:14px; border-radius:10px; }
+    .call-card a { font-size:1.15rem; font-weight:800; color:#fff; }
+    .res-form { padding:clamp(22px, 3.5vw, 34px); }
+    .fgrid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .fg { display:flex; flex-direction:column; gap:5px; min-width:0; }
+    .fg.full { grid-column:1/-1; }
+    .fg label { font-size:.84rem; font-weight:700; color:var(--e900); }
+    .fg input,.fg select,.fg textarea { width:100%; padding:10px 12px; border-radius:9px; border:1.5px solid var(--bdr); background:var(--cream); font-size:16px; }
+    .err { color:var(--terra); font-size:.78rem; font-weight:600; min-height:14px; }
+
+    /* Reviews */
+    .rev-sec { background:var(--white); }
+    .rev-layout { display:grid; grid-template-columns:.85fr 1.15fr; gap:26px; align-items:start; }
+    .rev-layout > * { min-width:0; }
+    .rev-sum { background:var(--cream); border:1px solid var(--bdr); border-radius:14px; padding:22px; }
+    .ghead { display:flex; align-items:center; gap:14px; padding-bottom:16px; border-bottom:1px solid var(--bdr); margin-bottom:16px; }
+    .big-s { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:800; color:var(--e900); line-height:1; }
+    .stars { color:#eab308; letter-spacing:1px; }
+    .spick-row { display:flex; gap:6px; margin-bottom:6px; }
+    .spick { width:38px; height:38px; border-radius:8px; border:1.5px solid var(--bdr); background:#fff; color:#cbd5e1; font-size:1.15rem; cursor:pointer; }
+    .spick.on { color:#eab308; border-color:#eab308; background:#fefce8; }
+    .rev-list { display:grid; gap:14px; }
+    .rcard { background:var(--cream); border:1px solid var(--bdr); border-radius:14px; padding:18px 20px; }
+    .rcard.new { border-color:var(--gold); background:#fffdf5; }
+    .rhead { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:10px; flex-wrap:wrap; }
+    .rav { width:36px; height:36px; border-radius:50%; background:var(--e900); color:var(--goldl); display:grid; place-items:center; font-weight:700; flex-shrink:0; }
+
+    /* Location & Footer */
+    .loc-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:26px; align-items:stretch; }
+    .loc-grid > * { min-width:0; }
+    .loc-card { background:var(--white); border:1px solid var(--bdr); border-radius:14px; padding:clamp(20px, 3vw, 28px); display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .amen { display:flex; flex-wrap:wrap; gap:7px; padding-top:12px; border-top:1px dashed var(--bdr); }
+    .amen span { font-size:.8rem; font-weight:600; padding:5px 11px; border-radius:999px; background:rgba(13,59,46,.07); color:var(--e900); }
+    .map-box { border-radius:14px; overflow:hidden; border:1px solid var(--bdr); min-height:clamp(260px, 42vw, 380px); }
+    .map-box iframe { width:100%; height:100%; min-height:clamp(260px, 42vw, 380px); border:0; display:block; }
+
+    footer { background:var(--e950); color:#d9d2c5; padding:28px 0 24px; }
+    .foot-in { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.1); margin-bottom:14px; }
+    .foot-bot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:.84rem; color:#a8b5af; }
+    .admin-footer-btn { background:rgba(212,175,55,.15); color:var(--goldl); border:1px solid rgba(212,175,55,.5); padding:7px 15px; border-radius:999px; font-size:.82rem; font-weight:700; cursor:pointer; transition:var(--tr); }
+    .admin-footer-btn:hover { background:var(--gold); color:var(--e950); }
+
+    /* Modals & Responsive Admin Panel */
+    .modal-bg { position:fixed; inset:0; background:rgba(7,36,28,.76); backdrop-filter:blur(4px); z-index:1700; display:none; align-items:center; justify-content:center; padding:14px; }
+    .modal-bg.open { display:flex; }
+    .modal { background:var(--white); border-radius:20px; max-width:460px; width:100%; max-height:92dvh; overflow-y:auto; border:2px solid var(--gold); box-shadow:0 24px 60px rgba(0,0,0,.35); }
+    .m-top { background:var(--e900); color:#fff; padding:20px 22px; text-align:center; position:relative; }
+    .m-close { position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.15); color:#fff; border:none; font-size:1.15rem; cursor:pointer; }
+    .m-body-m { padding:20px; }
+    .ref { background:var(--cream); border:1px dashed var(--terra); color:var(--terra); font-weight:800; text-align:center; padding:9px; border-radius:9px; margin-bottom:14px; }
+    .srow { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--bdr); padding:6px 0; font-size:.9rem; }
+
+    .admin-overlay { position:fixed; inset:0; background:var(--cream); z-index:1400; display:none; flex-direction:column; overflow-y:auto; }
+    .admin-overlay.open { display:flex; }
+    .admin-topbar { background:var(--e950); color:#fff; padding:12px clamp(14px, 3vw, 24px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:10; }
+    .admin-body { max-width:1200px; width:100%; margin:0 auto; padding:20px clamp(12px, 3vw, 20px) 60px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:20px; }
+    .kpi { background:var(--white); border:1px solid var(--bdr); border-radius:12px; padding:14px 16px; box-shadow:var(--sh); }
+    .kpi span { font-size:.79rem; color:var(--muted); display:block; }
+    .kpi strong { font-size:1.55rem; color:var(--e900); }
+    .admin-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+    .admin-panel-card { background:var(--white); border:1px solid var(--bdr); border-radius:14px; padding:clamp(14px, 2.5vw, 22px); margin-bottom:18px; box-shadow:var(--sh); }
+    .tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; font-size:.87rem; }
+    th,td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--bdr); vertical-align:middle; }
+    th { background:var(--creamd); color:var(--e900); font-weight:700; white-space:nowrap; }
+    .thumb-sm { width:60px; height:45px; object-fit:cover; border-radius:6px; border:1px solid var(--bdr); }
+    .upload-preview { width:120px; height:90px; object-fit:cover; border-radius:8px; border:1.5px solid var(--gold); margin-top:8px; display:none; }
+    .status-sel { padding:6px 9px; border-radius:6px; border:1.5px solid var(--bdr); font-weight:700; font-size:.82rem; background:var(--cream); }
+    .st-Pending { color:#b45309; } .st-Confirmed { color:#047857; } .st-Completed { color:#1d4ed8; } .st-Cancelled { color:#b91c1c; }
+
+    .mob-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:950; background:rgba(255,253,249,.97); backdrop-filter:blur(10px); border-top:1px solid var(--bdr); padding:9px 12px calc(9px + env(safe-area-inset-bottom)); gap:9px; box-shadow:0 -8px 24px rgba(13,59,46,.12); }
+    .mob-bar .btn { flex:1; padding:10px 8px; font-size:.86rem; }
+    .toast { position:fixed; bottom:84px; right:16px; left:auto; max-width:calc(100vw - 32px); background:var(--e900); color:var(--goldl); padding:11px 18px; border-radius:10px; border:1px solid var(--gold); font-weight:600; z-index:1800; opacity:0; pointer-events:none; transition:var(--tr); }
+    .toast.show { opacity:1; }
+
+    /* Tablet & Laptop Breakpoint */
+    @media (max-width:1024px) {
+      .hero-grid,.res-box,.rev-layout,.loc-grid { grid-template-columns:1fr; }
+      .rfloat { bottom:10px; left:10px; }
+    }
+
+    /* Mobile Phone Breakpoint */
+    @media (max-width:768px) {
+      body { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
+      .top-bar,.nav-links,.nav-acts { display:none; }
+      .burger { display:inline-grid; place-items:center; }
+      .fgrid { grid-template-columns:1fr; }
+      .mob-bar { display:flex; }
+      .ctas .btn { flex:1; min-width:160px; }
+      .notice { flex-direction:column; align-items:flex-start; }
+
+      /* Responsive Card-View for Admin Tables on Mobile */
+      .resp-table thead { display:none; }
+      .resp-table, .resp-table tbody, .resp-table tr, .resp-table td { display:block; width:100%; }
+      .resp-table tr { background:var(--cream); border:1px solid var(--bdr); border-radius:12px; padding:10px 12px; margin-bottom:12px; }
+      .resp-table td { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6px 0; border-bottom:1px dashed var(--bdr); text-align:right; }
+      .resp-table td:last-child { border-bottom:none; padding-top:10px; }
+      .resp-table td::before { content:attr(data-label); font-weight:700; color:var(--e900); font-size:.8rem; text-align:left; flex-shrink:0; }
+    }
+
+    /* Small Phone Breakpoint (<= 480px) */
+    @media (max-width:480px) {
+      .hero-vis { gap:8px; }
+      .rfloat { padding:6px 10px; gap:7px; }
+      .rscore { font-size:.82rem; padding:4px 7px; }
+      .m-img { height:200px; }
+      .admin-topbar { flex-direction:column; align-items:flex-start; }
+      .admin-topbar > div:last-child { width:100%; display:flex; gap:8px; }
+      .admin-topbar > div:last-child .btn { flex:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="jamdani"></div>
+  <div class="top-bar"><div class="container top-bar-in"><span>51 Shah Makhdum Avenue, Uttara, Dhaka 1230 • Open Daily: 8:00 AM – 11:00 PM</span><a href="tel:+8801325844694">Call: 01325-844694</a></div></div>
+
+  <header class="navbar">
+    <div class="container nav-in">
+      <a href="#hero" class="brand"><div class="emblem">🍲</div><div class="brand-text"><span class="brand-en">Love Leen Bangla Restaurant</span><span class="brand-bn bn">লাভ লিন বাংলা রেস্টুরেন্ট</span></div></a>
+      <ul class="nav-links"><li><a href="#menu">Menu</a></li><li><a href="#reservation">Book a Table</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#location">Location</a></li></ul>
+      <div class="nav-acts">
+        <a href="#reservation" class="btn btn-em">Book a Table</a>
+        <a href="https://foodpanda.go.link/73QI1" target="_blank" rel="noopener noreferrer" class="btn btn-pri">Order on foodpanda</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+    <div class="m-menu" id="mMenu">
+      <ul><li><a href="#menu" class="ml">Menu / মেনু</a></li><li><a href="#reservation" class="ml">Book a Table / বুকিং</a></li><li><a href="#reviews" class="ml">Reviews / রিভিউ</a></li><li><a href="#location" class="ml">Location / ঠিকানা</a></li></ul>
+      <div style="display:flex; gap:8px;"><a href="https://foodpanda.go.link/73QI1" target="_blank" rel="noopener noreferrer" class="btn btn-pri" style="flex:1;">foodpanda</a><a href="tel:+8801325844694" class="btn btn-em" style="flex:1;">01325-844694</a></div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge"><span>★ 4.0 Google (676+ Reviews)</span><span>•</span><span>foodpanda Super Restaurant (4.8★)</span></div>
+        <h1>Love Leen Bangla Restaurant</h1>
+        <div class="hero-bn bn">লাভ লিন বাংলা রেস্টুরেন্ট</div>
+        <p>Authentic Bangladeshi Bhuna Khichuri, Chicken Bhuna, Dal Curry, Mixed Vegetable, Parathas, Shahi Firni, Royal Falooda, Cold Coffee &amp; Fresh Juices in Uttara, Dhaka.</p>
+        <div class="pills"><div class="pill"><strong>Hours:</strong> 8:00 AM – 11:00 PM</div><div class="pill">51 Shah Makhdum Ave, Uttara</div></div>
+        <div class="ctas">
+          <a href="https://foodpanda.go.link/73QI1" target="_blank" rel="noopener noreferrer" class="btn btn-pri">Order Now on foodpanda</a>
+          <a href="#reservation" class="btn btn-out">Book a Table</a>
+        </div>
+      </div>
+      <div class="hero-vis">
+        <div class="hcard tall">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Khichuri%2C_a_bangali_dish.jpg" referrerpolicy="no-referrer" alt="Bhuna Khichuri" />
+          <div class="hlbl">Bhuna Khichuri — ৳375<span class="bn">গরুর মাংসের ভুনা খিচুড়ি</span></div>
+        </div>
+        <div class="hcard short">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Bengali_chicken_curry_2.jpg" referrerpolicy="no-referrer" alt="Chicken Bhuna" />
+          <div class="hlbl">Chicken Bhuna — ৳290<span class="bn">চিকেন ঝাল ফ্রাই / ভুনা</span></div>
+        </div>
+        <div class="hcard short">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Rumali_roti.jpg" referrerpolicy="no-referrer" alt="Lachha Paratha" />
+          <div class="hlbl">Lachha Paratha — ৳50<span class="bn">লাচ্ছা পরোটা / রুমালি রুটি</span></div>
+        </div>
+        <div class="rfloat"><div class="rscore">4.0 ★</div><div><strong style="font-size:.84rem; color:var(--e900); display:block;">676+ Google Reviews</strong><span style="font-size:.73rem; color:var(--muted);">foodpanda Super Restaurant</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <div class="sec-hdr"><span class="kicker">Our Menu • আমাদের মেনু</span><h2>Signature Dishes &amp; Fresh Drinks</h2><p>High-resolution dish photography, saved owner updates, and instant ordering via foodpanda.</p></div>
+      <div class="notice"><span>Click <strong>'Order Now'</strong> on any item to view live availability and order directly via <strong>foodpanda</strong>.</span><a href="https://foodpanda.go.link/73QI1" target="_blank" rel="noopener noreferrer" class="btn btn-pri" style="padding:8px 16px; font-size:.84rem;">Open foodpanda ↗</a></div>
+      <div class="search-wrap"><input type="text" id="q" placeholder="Search dishes (e.g., Khichuri, Halwa, Falooda, Coffee, Paratha)..." /></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section class="res-sec" id="reservation">
+    <div class="container">
+      <div class="sec-hdr"><span class="kicker">Table Booking • টেবিল বুকিং</span><h2>Book a Table at Love Leen</h2><p>Reserve your table in Uttara between 8:00 AM and 10:30 PM.</p></div>
+      <div class="res-box">
+        <div class="res-info">
+          <div><h3>Warm Hospitality Awaits</h3><ul><li>✓ Family corners &amp; group seating (1 to 15+ guests)</li><li>✓ Open daily 8:00 AM – 11:00 PM</li><li>✓ Permanently saved to Restaurant Booking System</li></ul></div>
+          <div class="call-card"><span style="font-size:.8rem; color:var(--goldl); display:block;">Direct Reservation Desk:</span><a href="tel:+8801325844694">01325-844694</a></div>
+        </div>
+        <div class="res-form">
+          <form id="resForm" novalidate>
+            <div class="fgrid">
+              <div class="fg"><label>Full Name *</label><input id="rName" placeholder="e.g., Tanvir Ahmed" required /><span class="err" id="eName"></span></div>
+              <div class="fg"><label>Phone Number *</label><input id="rPhone" placeholder="e.g., 017XX-XXXXXX" required /><span class="err" id="ePhone"></span></div>
+              <div class="fg"><label>Date *</label><input type="date" id="rDate" required /><span class="err" id="eDate"></span></div>
+              <div class="fg"><label>Time Slot *</label><select id="rTime" required><option value="">Select time</option><option>8:00 AM</option><option>9:30 AM</option><option>12:30 PM</option><option>1:30 PM</option><option>2:30 PM</option><option>6:30 PM</option><option>7:30 PM</option><option>8:30 PM</option><option>9:30 PM</option><option>10:30 PM</option></select><span class="err" id="eTime"></span></div>
+              <div class="fg full"><label>Guests *</label><select id="rGuests" required><option value="">Select guests</option><option>1 Guest</option><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8–10 Guests</option><option>15+ Guests</option></select><span class="err" id="eGuests"></span></div>
+              <div class="fg full"><label>Special Requests / Pre-Order Notes</label><textarea id="rReq" rows="2" placeholder="Family corner, birthday setup, or dishes to prepare..."></textarea></div>
+              <div class="fg full"><button type="submit" class="btn btn-pri" style="width:100%; padding:13px;">Confirm Table Reservation</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rev-sec" id="reviews">
+    <div class="container">
+      <div class="sec-hdr"><span class="kicker">Customer Reviews • রিভিউ</span><h2>Loved by Foodies Across Dhaka</h2><p>4.0 / 5.0 Google rating based on 676+ reviews.</p></div>
+      <div class="rev-layout">
+        <div class="rev-sum">
+          <div class="ghead"><div class="big-s">4.0</div><div><div class="stars">★★★★☆</div><strong style="color:var(--e900); display:block;">Google Rating</strong><span id="revCnt" style="font-size:.82rem; color:var(--muted);">676+ verified reviews</span></div></div>
+          <h4 style="color:var(--e900); margin-bottom:10px;">Write a Review</h4>
+          <form id="revForm">
+            <div class="fg" style="margin-bottom:10px;"><label>Your Name *</label><input id="rvName" placeholder="e.g., Nusrat Jahan" required /></div>
+            <div class="fg" style="margin-bottom:10px;"><label>Rating *</label><div class="spick-row" id="spick"><button type="button" class="spick on" data-v="1">★</button><button type="button" class="spick on" data-v="2">★</button><button type="button" class="spick on" data-v="3">★</button><button type="button" class="spick on" data-v="4">★</button><button type="button" class="spick on" data-v="5">★</button></div></div>
+            <div class="fg" style="margin-bottom:12px;"><label>Comment *</label><textarea id="rvTxt" rows="3" placeholder="Share your experience..." required></textarea></div>
+            <button type="submit" class="btn btn-em" style="width:100%;">Post Review Live</button>
+          </form>
+        </div>
+        <div class="rev-list" id="revList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" style="border-top:1px solid var(--bdr);">
+    <div class="container">
+      <div class="sec-hdr"><span class="kicker">Visit Us • আমাদের ঠিকানা</span><h2>Location, Hours &amp; Contact</h2></div>
+      <div class="loc-grid">
+        <div class="loc-card">
+          <div>
+            <h3 style="color:var(--e900);">Love Leen Bangla Restaurant</h3>
+            <p class="bn" style="color:var(--terra); font-weight:600; margin-bottom:16px;">লাভ লিন বাংলা রেস্টুরেন্ট</p>
+            <p style="margin-bottom:8px;"><strong>Address:</strong> 51 Shah Makhdum Avenue, Uttara, Dhaka 1230, Bangladesh</p>
+            <p style="margin-bottom:8px;"><strong>Phone:</strong> <a href="tel:+8801325844694" style="color:var(--e900); font-weight:700;">01325-844694</a></p>
+            <p><strong>Hours:</strong> Daily 8:00 AM – 11:00 PM</p>
+          </div>
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:9px; margin-bottom:14px;">
+              <a href="https://maps.app.goo.gl/bBLqs71fW2eYqnXZ8?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn btn-em" style="flex:1;">Get Directions on Google Maps</a>
+              <a href="https://foodpanda.go.link/73QI1" target="_blank" rel="noopener noreferrer" class="btn btn-pri" style="flex:1;">Order on foodpanda</a>
+            </div>
+            <div class="amen"><span>✓ Family Friendly</span><span>✓ Free Wi-Fi</span><span>✓ Parking Available</span><span>✓ bKash / Nagad / Card</span></div>
+          </div>
+        </div>
+        <div class="map-box"><iframe title="Love Leen Bangla Restaurant Map" loading="lazy" src="https://maps.google.com/maps?q=Love%20Leen%20Bangla%20Restaurant%2C%2051%20Shah%20Makhdum%20Avenue%2C%20Uttara%2C%20Dhaka%201230&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-in">
+        <div><strong style="color:var(--goldl); font-size:1.15rem;">Love Leen Bangla Restaurant</strong> <span class="bn">• লাভ লিন বাংলা রেস্টুরেন্ট</span></div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+          <a href="#menu">Menu</a><a href="#reservation">Book Table</a><a href="tel:+8801325844694">01325-844694</a>
+          <a href="https://foodpanda.go.link/73QI1" target="_blank" rel="noopener noreferrer" style="color:var(--goldl);">foodpanda ↗</a>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span id="yr"></span> Love Leen Bangla Restaurant, 51 Shah Makhdum Avenue, Uttara, Dhaka 1230.</span>
+        <button type="button" id="adminOpenBtn" class="admin-footer-btn">🔐 Admin Login</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mob-bar"><a href="https://foodpanda.go.link/73QI1" target="_blank" rel="noopener noreferrer" class="btn btn-pri">Order on foodpanda</a><a href="#reservation" class="btn btn-em">Book Table</a></div>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-bg" id="mBg">
+    <div class="modal">
+      <div class="m-top"><button class="m-close" id="mClose">×</button><div style="font-size:1.6rem;">✓</div><h3>Table Reserved!</h3></div>
+      <div class="m-body-m"><div class="ref" id="mRef"></div><div id="mSum" style="margin-bottom:16px;"></div><div style="display:grid; gap:9px;"><a href="tel:+8801325844694" class="btn btn-em">Call Restaurant (01325-844694)</a><button type="button" class="btn btn-gold" id="mDone">Done</button></div></div>
+    </div>
+  </div>
+
+  <!-- Owner Admin Login Modal -->
+  <div class="modal-bg" id="loginBg">
+    <div class="modal">
+      <div class="m-top">
+        <button class="m-close" id="loginClose">×</button>
+        <h3>Owner Admin Login</h3>
+        <p style="font-size:.84rem; color:#dfd8cc; margin-top:4px;">Strict Session Security — Login required on each entry</p>
+      </div>
+      <div class="m-body-m">
+        <form id="loginForm" autocomplete="off">
+          <div class="fg" style="margin-bottom:12px;">
+            <label for="admUser">Login Name / Username</label>
+            <input type="text" id="admUser" placeholder="Enter admin username" required autocomplete="off" />
+          </div>
+          <div class="fg" style="margin-bottom:10px;">
+            <label for="admPass">Password</label>
+            <input type="password" id="admPass" placeholder="Enter password" required autocomplete="new-password" />
+          </div>
+          <div class="err" id="loginErr" style="margin-bottom:10px;"></div>
+          <button type="submit" class="btn btn-em" style="width:100%; padding:12px;">Login to Dashboard</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom In-DOM Confirmation Modal -->
+  <div class="modal-bg" id="confirmBg">
+    <div class="modal" style="max-width:400px;">
+      <div class="m-top">
+        <button class="m-close" id="confirmClose">×</button>
+        <h3 id="confirmTitle">Confirm Action</h3>
+      </div>
+      <div class="m-body-m" style="text-align:center;">
+        <p id="confirmMsg" style="margin-bottom:20px; color:var(--dark); font-size:.95rem;"></p>
+        <div style="display:flex; gap:10px; justify-content:center;">
+          <button type="button" class="btn" id="confirmCancelBtn" style="flex:1; background:#e5e7eb; color:var(--dark);">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmOkBtn" style="flex:1;">Yes, Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Management Dashboard Overlay -->
+  <div class="admin-overlay" id="adminOverlay">
+    <div class="admin-topbar">
+      <div>
+        <strong style="color:var(--goldl); font-size:1.1rem;">Love Leen Bangla — Admin Management Panel</strong>
+        <span style="display:block; font-size:.78rem; color:#d8d2c5;">Menu &amp; Bookings save permanently in LocalStorage • Auto-logout on exit</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="btn btn-gold btn-sm" id="adminCloseViewBtn">Back to Site (Auto-Logout)</button>
+        <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+      <div class="kpi-grid" id="adminKpis"></div>
+
+      <div class="admin-tabs">
+        <button type="button" class="tab active" data-atab="menu">🍽 Menu &amp; Products</button>
+        <button type="button" class="tab" data-atab="bookings">📋 Bookings &amp; Orders</button>
+      </div>
+
+      <!-- TAB 1: Menu & Product Management -->
+      <div id="atab-menu">
+        <div class="admin-panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h3 id="menuFormTitle" style="color:var(--e900);">Add New Menu Item</h3>
+            <button type="button" class="btn btn-sm" id="cancelEditBtn" style="display:none; background:#e5e7eb;">Cancel Edit</button>
+          </div>
+          <form id="adminMenuForm">
+            <input type="hidden" id="editItemId" />
+            <div class="fgrid">
+              <div class="fg"><label>Food Name (English) *</label><input id="amName" placeholder="e.g., Beef Kala Bhuna" required /></div>
+              <div class="fg"><label>Bangla Name (Optional)</label><input id="amBn" placeholder="e.g., গরুর কালা ভুনা" /></div>
+              <div class="fg"><label>Category *</label>
+                <select id="amCat" required>
+                  <option value="roti">Roti &amp; Paratha</option>
+                  <option value="rice">Rice</option>
+                  <option value="curry">Curry &amp; Veg</option>
+                  <option value="snacks">Snacks</option>
+                  <option value="drinks">Desserts &amp; Drinks</option>
+                </select>
+              </div>
+              <div class="fg"><label>Price in BDT (৳) — leave blank for "Live on foodpanda"</label><input type="number" id="amPrice" min="0" placeholder="e.g., 280" /></div>
+              <div class="fg"><label>Badge Label</label><input id="amBadge" placeholder="e.g., House Special" /></div>
+              <div class="fg"><label>Image URL (HD Link)</label><input type="url" id="amImgUrl" placeholder="https://..." /></div>
+              <div class="fg full">
+                <label>Or Upload Image from Device (Auto-compressed cleanly for LocalStorage)</label>
+                <input type="file" id="amImgFile" accept="image/*" />
+                <img id="amPreview" class="upload-preview" alt="Preview" />
+              </div>
+              <div class="fg full"><label>Short Description</label><textarea id="amDesc" rows="2" placeholder="Ingredients & portion size (e.g., 1:1)..."></textarea></div>
+              <div class="fg full" style="display:flex; flex-direction:row; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-pri" id="amSubmitBtn">Save Menu Item</button>
+                <button type="button" class="btn btn-em" id="resetMenuBtn" style="margin-left:auto;">Reset to Default Menu</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-panel-card">
+          <h3 style="color:var(--e900); margin-bottom:14px;">All Menu Items (<span id="admMenuCount">0</span>)</h3>
+          <div class="tbl-wrap">
+            <table class="resp-table">
+              <thead><tr><th>Photo</th><th>Dish Name</th><th>Category</th><th>Price (৳)</th><th>Actions</th></tr></thead>
+              <tbody id="admMenuBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Booking & Order Management -->
+      <div id="atab-bookings" style="display:none;">
+        <div class="admin-panel-card">
+          <h3 style="color:var(--e900); margin-bottom:14px;">Add Manual Order / Table Booking</h3>
+          <form id="adminOrderForm">
+            <div class="fgrid">
+              <div class="fg"><label>Type *</label><select id="aoType"><option value="Food Order">Food Order</option><option value="Table Booking">Table Booking</option></select></div>
+              <div class="fg"><label>Customer Name *</label><input id="aoName" placeholder="Customer name" required /></div>
+              <div class="fg"><label>Phone Number *</label><input id="aoPhone" placeholder="017XX-XXXXXX" required /></div>
+              <div class="fg"><label>Date &amp; Time *</label><input id="aoDt" placeholder="e.g., 2026-12-11 at 8:00 PM" required /></div>
+              <div class="fg full"><label>Ordered Items / Guests *</label><input id="aoDetails" placeholder="e.g., 2x Bhuna Khichuri, 2x Plain Paratha OR 4 Guests" required /></div>
+              <div class="fg full"><button type="submit" class="btn btn-pri">Add Record</button></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-panel-card">
+          <h3 style="color:var(--e900); margin-bottom:14px;">Customer Bookings &amp; Food Orders (<span id="admBookCount">0</span>)</h3>
+          <div class="tbl-wrap">
+            <table class="resp-table">
+              <thead><tr><th>Ref / Type</th><th>Customer</th><th>Phone</th><th>Date &amp; Time</th><th>Guests / Ordered Items</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="admBookBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const FP_URL = "https://foodpanda.go.link/73QI1";
+      const KEYS = { MENU: "restaurant_menu", BOOKINGS: "restaurant_bookings", REVIEWS: "restaurant_reviews" };
+      const ADMIN_USER = "Love leen restaurant";
+      const ADMIN_PASS = "love leen 05";
+
+      let isAdminLoggedIn = false;
+      try { sessionStorage.removeItem("llb_admin_auth"); localStorage.removeItem("llb_admin_auth"); } catch {}
+
+      const fbSvg = l => "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'><rect width='600' height='450' fill='#0d3b2e'/><text x='300' y='230' text-anchor='middle' fill='#edd277' font-family='Georgia' font-size='26'>${(l||'Dish').replace(/[<>&"]/g,'')}</text></svg>`);
+
+      const DEFAULT_MENU = [
+        { id:"m1",  name:"Dragon Fruit Smoothie", bn:"ড্রাগন ফ্রুট স্মুদি", cat:"drinks", price:null, badge:"Fresh Drinks", desc:"Chilled pink dragon fruit smoothie blended fresh.", img:"https://upload.wikimedia.org/wikipedia/commons/f/f1/Jus_buah_naga.jpg" },
+        { id:"m2",  name:"Fresh Apple Juice", bn:"ফ্রেশ আপেল জুস", cat:"drinks", price:null, badge:"Fresh Juice", desc:"Crisp, chilled fresh apple juice.", img:"https://upload.wikimedia.org/wikipedia/commons/c/c7/Apple_juice_with_2apples.jpg" },
+        { id:"m3",  name:"Fresh Orange Juice", bn:"ফ্রেশ অরেঞ্জ জুস", cat:"drinks", price:null, badge:"Fresh Juice", desc:"Freshly squeezed orange juice served chilled.", img:"https://upload.wikimedia.org/wikipedia/commons/8/8c/Glass_of_Fresh_Orange_Juice.jpg" },
+        { id:"m4",  name:"Iced Cold Coffee", bn:"আইসড কোল্ড কফি", cat:"drinks", price:null, badge:"Beverages", desc:"Creamy iced cold coffee served chilled.", img:"https://upload.wikimedia.org/wikipedia/commons/8/8d/Iced_latte.jpg" },
+        { id:"m5",  name:"Chocolate Cold Coffee", bn:"চকোলেট কোল্ড কফি", cat:"drinks", price:null, badge:"Beverages", desc:"Rich chocolate-swirled cold coffee & milkshake.", img:"https://upload.wikimedia.org/wikipedia/commons/e/e1/Chocolate_Milkshake.jpg" },
+        { id:"m6",  name:"Caramel Pudding", bn:"ক্যারামেল পুডিং", cat:"drinks", price:null, badge:"Desserts", desc:"Clay-pot creme caramel pudding with toasted sugar glaze.", img:"https://upload.wikimedia.org/wikipedia/commons/3/32/Caramel_pudding.JPG" },
+        { id:"m7",  name:"Shahi Firni", bn:"শাহী ফিরনি", cat:"drinks", price:null, badge:"Desserts", desc:"Traditional creamy rice pudding topped with almonds & raisins.", img:"https://upload.wikimedia.org/wikipedia/commons/b/bd/Firni_Or_Phirni_Bangladeshi_Sweet_%281%29.jpg" },
+        { id:"m8",  name:"Royal Falooda", bn:"রয়্যাল ফালুদা", cat:"drinks", price:null, badge:"Desserts", desc:"Layered falooda with basil seeds, vermicelli, fruits & ice cream.", img:"https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Royal_Falooda.jpg" },
+        { id:"m9",  name:"Chicken Bhuna (Jhal Fry)", bn:"চিকেন ঝাল ফ্রাই / ভুনা", cat:"curry", price:290, badge:"Curry & Veg", desc:"1:1 - Tender chicken cooked with green chili, onion & spices.", img:"https://upload.wikimedia.org/wikipedia/commons/8/8d/Bengali_chicken_curry_2.jpg" },
+        { id:"m10", name:"Special Halwa (Shahi Shujir Halua)", bn:"শাহী সুজির হালুয়া", cat:"drinks", price:null, badge:"Desserts", desc:"Traditional square-cut semolina halua cooked in ghee.", img:"https://upload.wikimedia.org/wikipedia/commons/4/4a/Suji_Ka_Khushk_Halwa.JPG" },
+        { id:"m11", name:"Dal Curry (Booter Dal)", bn:"বুটের ডাল", cat:"curry", price:50, badge:"Curry & Veg", desc:"1:1 - Chana dal prepared with butter, fried onions & spices.", img:"https://upload.wikimedia.org/wikipedia/commons/5/50/Chana_Dal_Curry.jpg" },
+        { id:"m12", name:"Mixed Vegetable", bn:"মিক্সড ভেজিটেবল", cat:"curry", price:50, badge:"Curry & Veg", desc:"1:1 - Fresh seasonal vegetables sautéed with light spices.", img:"https://upload.wikimedia.org/wikipedia/commons/b/b3/Mixed_vegetable_curry_2.jpg" },
+        { id:"m13", name:"Bhuna Khichuri (Beef)", bn:"গরুর মাংসের ভুনা খিচুড়ি", cat:"rice", price:375, badge:"Rice", desc:"1:1 - Aromatic rice, roasted moong dal & tender spiced beef.", img:"https://upload.wikimedia.org/wikipedia/commons/0/04/Khichuri%2C_a_bangali_dish.jpg" },
+        { id:"m14", name:"Plain Paratha", bn:"প্লেইন পরোটা", cat:"roti", price:25, badge:"Roti & Paratha", desc:"1 pc - Golden layered paratha fried to perfection.", img:"https://upload.wikimedia.org/wikipedia/commons/0/04/Paratha.jpg" },
+        { id:"m15", name:"Lachha Paratha / Rumali Roti", bn:"রুমালি রুটি / লাচ্ছা পরোটা", cat:"roti", price:50, badge:"Roti & Paratha", desc:"1 pc - Thin, soft hand-stretched roti prepared with fine flour.", img:"https://upload.wikimedia.org/wikipedia/commons/f/f3/Rumali_roti.jpg" },
+        { id:"m16", name:"Naan Bread / Tandoori Roti", bn:"তন্দুরি রুটি / নান", cat:"roti", price:25, badge:"Roti & Paratha", desc:"1 pc - Wheat flour flatbread baked hot in a tandoor.", img:"https://upload.wikimedia.org/wikipedia/commons/e/e0/Tandoori-rotis.jpg" }
+      ];
+
+      const DEFAULT_BOOKINGS = [
+        { id:"LLB-482910", type:"Table Booking", name:"Mahmudul Hasan", phone:"01711-234567", dt:"Today at 1:30 PM", details:"4 Guests (Family corner)", status:"Confirmed" },
+        { id:"ORD-915302", type:"Food Order", name:"Sadia Afrin", phone:"01819-876543", dt:"Today at 7:45 PM", details:"2x Bhuna Khichuri, 2x Plain Paratha", status:"Pending" }
+      ];
+
+      const DEFAULT_REVIEWS = [
+        { n:"Khadija Rahman", s:5, d:"Recently verified", c:"Best Bangla menu in Uttara! Plain Paratha with Dal Curry and Mixed Vegetable is delicious." },
+        { n:"Shahriar Kabir", s:5, d:"1 week ago", c:"Very tasty Bhuna Khichuri, Chicken Bhuna and Special Halwa! Royal Falooda is a must-try." },
+        { n:"Mukta Chowdhury", s:4, d:"2 weeks ago", c:"ফ্রেশ ছিলো কোল্ড কফি ও জুস। Shahi Firni and Caramel Pudding were great too." },
+        { n:"Alamin Hossain", s:5, d:"3 weeks ago", c:"Amazing Lachha Paratha, Naan Bread and Dragon Fruit Smoothie on Shah Makhdum Ave." }
+      ];
+
+      function initOrLoad(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw === null) {
+            const initial = structuredClone(fallback);
+            localStorage.setItem(key, JSON.stringify(initial));
+            return initial;
+          }
+          return JSON.parse(raw);
+        } catch {
+          return structuredClone(fallback);
+        }
+      }
+
+      function save(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch {
+          showToast("Storage limit reached! Try uploading a smaller image.");
+          return false;
+        }
+      }
+
+      let menuItems = initOrLoad(KEYS.MENU, DEFAULT_MENU);
+      let bookings = initOrLoad(KEYS.BOOKINGS, DEFAULT_BOOKINGS);
+      let reviews = initOrLoad(KEYS.REVIEWS, DEFAULT_REVIEWS);
+
+      const CAT_LABELS = { all:"All", roti:"Roti & Paratha", rice:"Rice", curry:"Curry & Veg", snacks:"Snacks", drinks:"Desserts & Drinks" };
+      let cat = "all", term = "";
+      const grid = document.getElementById("menuGrid"), tabs = document.getElementById("tabs"), q = document.getElementById("q");
+      const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+      function renderTabs() {
+        const counts = { all: menuItems.length };
+        menuItems.forEach(i => counts[i.cat] = (counts[i.cat] || 0) + 1);
+        const order = ["all", "roti", "rice", "curry", "snacks", "drinks"];
+        tabs.innerHTML = order
+          .filter(c => c === "all" || (counts[c] && counts[c] > 0))
+          .map(c => `<button class="tab ${cat===c?'active':''}" data-cat="${c}">${CAT_LABELS[c]} (${counts[c]||0})</button>`)
+          .join("");
+      }
+
+      function renderMenu() {
+        renderTabs();
+        const s = term.trim().toLowerCase();
+        const list = menuItems.filter(i =>
+          (cat === "all" || i.cat === cat) &&
+          (!s || i.name.toLowerCase().includes(s) || (i.bn||"").toLowerCase().includes(s) || (i.desc||"").toLowerCase().includes(s))
+        );
+        grid.innerHTML = list.length ? list.map(i => `
+          <article class="menu-item">
+            <div class="m-img">
+              <img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fbSvg(i.name)}';" />
+            </div>
+            <div class="m-meta-bar">
+              <span class="m-badge">${esc(i.badge || CAT_LABELS[i.cat] || "Menu")}</span>
+              ${i.price !== null && i.price !== "" ? `<span class="m-price-tag">৳${esc(i.price)}</span>` : `<span class="m-price-tag live">foodpanda</span>`}
+            </div>
+            <div class="m-body">
+              <h3>${esc(i.name)}</h3>
+              ${i.bn ? `<div class="m-bn bn">${esc(i.bn)}</div>` : ""}
+              <p class="m-desc">${esc(i.desc)}</p>
+              <div class="m-foot">
+                <strong style="color:${i.price!==null&&i.price!==""?'var(--e900)':'var(--terra)'}; font-size:${i.price!==null&&i.price!==""?'1.05rem':'.82rem'}">${i.price!==null&&i.price!==""?'৳'+esc(i.price):'See live price'}</strong>
+                <a href="${FP_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-pri">Order Now ↗</a>
+              </div>
+            </div>
+          </article>`).join("") : `<div style="grid-column:1/-1; text-align:center; padding:40px; background:#fff; border-radius:14px;">No matching dishes found.</div>`;
+      }
+
+      tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; cat = b.dataset.cat; renderMenu(); });
+      q.addEventListener("input", e => { term = e.target.value; renderMenu(); });
+      renderMenu();
+
+      const burger = document.getElementById("burger"), mMenu = document.getElementById("mMenu");
+      burger.addEventListener("click", () => mMenu.classList.toggle("open"));
+      document.querySelectorAll(".ml").forEach(a => a.addEventListener("click", () => mMenu.classList.remove("open")));
+
+      const toast = document.getElementById("toast"); let tt;
+      function showToast(m) { toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 3200); }
+
+      const confirmBg = document.getElementById("confirmBg");
+      let pendingConfirmAction = null;
+      function openConfirm(title, message, okLabel, onConfirm) {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMsg").textContent = message;
+        document.getElementById("confirmOkBtn").textContent = okLabel || "Yes, Delete";
+        pendingConfirmAction = onConfirm;
+        confirmBg.classList.add("open");
+      }
+      function closeConfirm() { confirmBg.classList.remove("open"); pendingConfirmAction = null; }
+      document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+      document.getElementById("confirmClose").addEventListener("click", closeConfirm);
+      document.getElementById("confirmOkBtn").addEventListener("click", () => {
+        const fn = pendingConfirmAction;
+        closeConfirm();
+        if (typeof fn === "function") fn();
+      });
+
+      const rDate = document.getElementById("rDate"), iso = new Date().toISOString().split("T")[0];
+      rDate.min = iso; rDate.value = iso;
+      const mBg = document.getElementById("mBg");
+
+      document.getElementById("resForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const n = rName.value.trim(), p = rPhone.value.trim(), d = rDate.value, t = rTime.value, g = rGuests.value, req = rReq.value.trim();
+        let ok = true; ["eName","ePhone","eDate","eTime","eGuests"].forEach(id => document.getElementById(id).textContent = "");
+        if (n.length < 2) { eName.textContent = "Enter full name."; ok = false; }
+        if (!/^[0-9+\-\s]{8,16}$/.test(p)) { ePhone.textContent = "Enter valid phone."; ok = false; }
+        if (!d || d < iso) { eDate.textContent = "Choose valid date."; ok = false; }
+        if (!t) { eTime.textContent = "Select time."; ok = false; }
+        if (!g) { eGuests.textContent = "Select guests."; ok = false; }
+        if (!ok) return;
+
+        const ref = "LLB-" + Math.floor(100000 + Math.random() * 900000);
+        bookings.unshift({ id:ref, type:"Table Booking", name:n, phone:p, dt:`${d} at ${t}`, details: g + (req ? ` — ${req}` : ""), status:"Pending" });
+        save(KEYS.BOOKINGS, bookings);
+        if (isAdminLoggedIn) renderAdmin();
+
+        mRef.textContent = "BOOKING REF: " + ref;
+        mSum.innerHTML = `<div class="srow"><span>Name</span><strong>${esc(n)}</strong></div><div class="srow"><span>Phone</span><strong>${esc(p)}</strong></div><div class="srow"><span>Date &amp; Time</span><strong>${esc(d)} at ${esc(t)}</strong></div><div class="srow"><span>Guests</span><strong>${esc(g)}</strong></div><div class="srow"><span>Requests</span><strong>${req?esc(req):"None"}</strong></div>`;
+        mBg.classList.add("open"); e.target.reset(); rDate.value = iso; showToast("Table reserved! Ref: " + ref);
+      });
+      mClose.onclick = mDone.onclick = () => mBg.classList.remove("open");
+
+      let stars = 5;
+      const drawRevs = () => {
+        revCnt.textContent = `${672 + reviews.length}+ verified reviews`;
+        revList.innerHTML = reviews.map(r => `<article class="rcard ${r.nNew?'new':''}"><div class="rhead"><div style="display:flex;gap:10px;align-items:center;"><div class="rav">${esc(r.n.slice(0,2).toUpperCase())}</div><div><strong>${esc(r.n)}</strong><div style="font-size:.78rem;color:var(--muted);">${esc(r.d)}</div></div></div><div class="stars">${"★".repeat(r.s)}${"☆".repeat(5-r.s)}</div></div><p style="font-size:.93rem;">${esc(r.c)}</p></article>`).join("");
+      };
+      spick.addEventListener("click", e => { const b = e.target.closest(".spick"); if (!b) return; stars = +b.dataset.v; spick.querySelectorAll(".spick").forEach(x => x.classList.toggle("on", +x.dataset.v <= stars)); });
+      revForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const n = rvName.value.trim(), c = rvTxt.value.trim(); if (!n || !c) return;
+        reviews.unshift({ n, s:stars, d:"Just now", c, nNew:true });
+        save(KEYS.REVIEWS, reviews);
+        drawRevs(); e.target.reset(); stars = 5; spick.querySelectorAll(".spick").forEach(x => x.classList.add("on"));
+        showToast("Review posted!");
+      });
+      drawRevs();
+
+      // ================= STRICT AUTO-LOGOUT ADMIN PANEL =================
+      const loginBg = document.getElementById("loginBg"), adminOverlay = document.getElementById("adminOverlay");
+      const loginErr = document.getElementById("loginErr"), admUser = document.getElementById("admUser"), admPass = document.getElementById("admPass");
+
+      function forceAdminLogout(msg) {
+        isAdminLoggedIn = false;
+        closeConfirm();
+        adminOverlay.classList.remove("open");
+        loginBg.classList.remove("open");
+        document.getElementById("loginForm").reset();
+        loginErr.textContent = "";
+        if (msg) showToast(msg);
+      }
+
+      document.getElementById("adminOpenBtn").addEventListener("click", () => {
+        isAdminLoggedIn = false;
+        document.getElementById("loginForm").reset();
+        loginErr.textContent = "";
+        loginBg.classList.add("open");
+        admUser.focus();
+      });
+
+      document.getElementById("loginClose").addEventListener("click", () => forceAdminLogout());
+
+      document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (admUser.value.trim() === ADMIN_USER && admPass.value === ADMIN_PASS) {
+          isAdminLoggedIn = true;
+          loginBg.classList.remove("open");
+          e.target.reset();
+          loginErr.textContent = "";
+          renderAdmin();
+          adminOverlay.classList.add("open");
+          showToast("Welcome, Love Leen Admin!");
+        } else {
+          isAdminLoggedIn = false;
+          loginErr.textContent = "Invalid login name or password. Please try again.";
+        }
+      });
+
+      document.getElementById("adminCloseViewBtn").addEventListener("click", () => forceAdminLogout("Exited Admin Panel (auto-logged out)."));
+      document.getElementById("adminLogoutBtn").addEventListener("click", () => forceAdminLogout("Logged out of Admin Panel."));
+      window.addEventListener("pagehide", () => { isAdminLoggedIn = false; });
+
+      document.querySelectorAll("[data-atab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-atab]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("atab-menu").style.display = btn.dataset.atab === "menu" ? "block" : "none";
+          document.getElementById("atab-bookings").style.display = btn.dataset.atab === "bookings" ? "block" : "none";
+        });
+      });
+
+      let uploadedDataUrl = "";
+      let isProcessingImage = false;
+      const amPreview = document.getElementById("amPreview");
+
+      document.getElementById("amImgUrl").addEventListener("input", e => {
+        const u = e.target.value.trim();
+        if (u && !uploadedDataUrl) { amPreview.src = u; amPreview.style.display = "block"; }
+        else if (!u && !uploadedDataUrl) { amPreview.style.display = "none"; }
+      });
+
+      document.getElementById("amImgFile").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        isProcessingImage = true;
+        document.getElementById("amSubmitBtn").disabled = true;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 800;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio); h = Math.round(h * ratio);
+            }
+            const cv = document.createElement("canvas");
+            cv.width = w; cv.height = h;
+            cv.getContext("2d").drawImage(img, 0, 0, w, h);
+            let out = cv.toDataURL("image/webp", 0.82);
+            if (!out.startsWith("data:image/webp")) out = cv.toDataURL("image/jpeg", 0.82);
+            uploadedDataUrl = out;
+            amPreview.src = out; amPreview.style.display = "block";
+            isProcessingImage = false;
+            document.getElementById("amSubmitBtn").disabled = false;
+            showToast("Photo compressed & ready to save!");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const resetFormEdit = () => {
+        document.getElementById("adminMenuForm").reset();
+        document.getElementById("editItemId").value = "";
+        uploadedDataUrl = "";
+        amPreview.style.display = "none";
+        document.getElementById("menuFormTitle").textContent = "Add New Menu Item";
+        document.getElementById("amSubmitBtn").textContent = "Save Menu Item";
+        document.getElementById("cancelEditBtn").style.display = "none";
+      };
+      document.getElementById("cancelEditBtn").addEventListener("click", resetFormEdit);
+
+      document.getElementById("adminMenuForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!isAdminLoggedIn || isProcessingImage) return;
+        const id = document.getElementById("editItemId").value;
+        const name = amName.value.trim();
+        const bn = amBn.value.trim();
+        const catVal = amCat.value;
+        const priceRaw = amPrice.value.trim();
+        const price = priceRaw === "" ? null : Number(priceRaw);
+        const badge = amBadge.value.trim() || CAT_LABELS[catVal];
+        const desc = amDesc.value.trim();
+        const urlVal = amImgUrl.value.trim();
+        if (!name) return;
+
+        const nextMenu = structuredClone(menuItems);
+        if (id) {
+          const idx = nextMenu.findIndex(x => String(x.id) === String(id));
+          if (idx > -1) {
+            nextMenu[idx] = {
+              ...nextMenu[idx], name, bn, cat:catVal, price, badge, desc,
+              img: uploadedDataUrl || urlVal || nextMenu[idx].img
+            };
+          }
+        } else {
+          nextMenu.unshift({
+            id: "m" + Date.now(), name, bn, cat:catVal, price, badge, desc,
+            img: uploadedDataUrl || urlVal || fbSvg(name)
+          });
+        }
+
+        if (save(KEYS.MENU, nextMenu)) {
+          menuItems = nextMenu;
+          showToast(id ? "Menu item updated & saved!" : "New menu item saved!");
+          resetFormEdit();
+          renderMenu();
+          renderAdmin();
+        }
+      });
+
+      document.getElementById("resetMenuBtn").addEventListener("click", () => {
+        if (!isAdminLoggedIn) return;
+        openConfirm("Reset Menu", "Restore the default 16 menu items? This will overwrite your custom menu edits.", "Yes, Reset Menu", () => {
+          menuItems = structuredClone(DEFAULT_MENU);
+          save(KEYS.MENU, menuItems);
+          resetFormEdit();
+          renderMenu();
+          renderAdmin();
+          showToast("Default menu restored.");
+        });
+      });
+
+      document.getElementById("adminOrderForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!isAdminLoggedIn) return;
+        const type = aoType.value, name = aoName.value.trim(), phone = aoPhone.value.trim(), dt = aoDt.value.trim(), details = aoDetails.value.trim();
+        if (!name || !phone || !dt || !details) return;
+        const prefix = type === "Table Booking" ? "LLB-" : "ORD-";
+        bookings.unshift({ id: prefix + Math.floor(100000 + Math.random()*900000), type, name, phone, dt, details, status:"Pending" });
+        save(KEYS.BOOKINGS, bookings);
+        e.target.reset();
+        renderAdmin();
+        showToast("Booking / Order saved!");
+      });
+
+      const admMenuBody = document.getElementById("admMenuBody");
+      const admBookBody = document.getElementById("admBookBody");
+
+      function renderAdmin() {
+        const pending = bookings.filter(b => b.status === "Pending").length;
+        const confirmed = bookings.filter(b => b.status === "Confirmed").length;
+        document.getElementById("adminKpis").innerHTML = `
+          <div class="kpi"><span>Menu Items</span><strong>${menuItems.length}</strong></div>
+          <div class="kpi"><span>Total Bookings &amp; Orders</span><strong>${bookings.length}</strong></div>
+          <div class="kpi"><span>Pending Requests</span><strong style="color:#b45309;">${pending}</strong></div>
+          <div class="kpi"><span>Confirmed</span><strong style="color:#047857;">${confirmed}</strong></div>
+        `;
+
+        document.getElementById("admMenuCount").textContent = menuItems.length;
+        admMenuBody.innerHTML = menuItems.map(i => `
+          <tr>
+            <td data-label="Photo"><img class="thumb-sm" src="${esc(i.img)}" alt="${esc(i.name)}" onerror="this.src='${fbSvg(i.name)}';" /></td>
+            <td data-label="Dish Name"><div><strong>${esc(i.name)}</strong><div style="font-size:.76rem;color:var(--muted);">${esc(i.bn||"")}</div></div></td>
+            <td data-label="Category">${esc(CAT_LABELS[i.cat] || i.cat)}</td>
+            <td data-label="Price"><strong>${i.price !== null && i.price !== "" ? "৳"+esc(i.price) : "Live"}</strong></td>
+            <td data-label="Actions" style="white-space:nowrap;">
+              <button type="button" class="btn btn-em btn-sm" data-act="edit-menu" data-id="${esc(i.id)}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-act="del-menu" data-id="${esc(i.id)}">Delete</button>
+            </td>
+          </tr>
+        `).join("");
+
+        document.getElementById("admBookCount").textContent = bookings.length;
+        admBookBody.innerHTML = bookings.length ? bookings.map(b => `
+          <tr>
+            <td data-label="Ref / Type"><div><strong>${esc(b.id)}</strong><div style="font-size:.75rem;color:var(--terra);font-weight:700;">${esc(b.type)}</div></div></td>
+            <td data-label="Customer"><strong>${esc(b.name)}</strong></td>
+            <td data-label="Phone"><a href="tel:${esc(b.phone)}" style="color:var(--e900);font-weight:700;">${esc(b.phone)}</a></td>
+            <td data-label="Date & Time">${esc(b.dt)}</td>
+            <td data-label="Guests / Items">${esc(b.details)}</td>
+            <td data-label="Status">
+              <select class="status-sel st-${esc(b.status)}" data-act="status-book" data-id="${esc(b.id)}">
+                ${["Pending","Confirmed","Completed","Cancelled"].map(st => `<option value="${st}" ${b.status===st?"selected":""}>${st}</option>`).join("")}
+              </select>
+            </td>
+            <td data-label="Action"><button type="button" class="btn btn-danger btn-sm" data-act="del-book" data-id="${esc(b.id)}">Delete</button></td>
+          </tr>
+        `).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No bookings or orders yet.</td></tr>`;
+      }
+
+      admMenuBody.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-act]");
+        if (!btn || !isAdminLoggedIn) return;
+        const id = btn.dataset.id;
+        if (btn.dataset.act === "edit-menu") {
+          const item = menuItems.find(x => String(x.id) === String(id));
+          if (!item) return;
+          document.getElementById("editItemId").value = item.id;
+          amName.value = item.name; amBn.value = item.bn || ""; amCat.value = item.cat;
+          amPrice.value = item.price !== null ? item.price : ""; amBadge.value = item.badge || "";
+          amImgUrl.value = item.img && !item.img.startsWith("data:") ? item.img : "";
+          amDesc.value = item.desc || ""; uploadedDataUrl = "";
+          amPreview.src = item.img; amPreview.style.display = "block";
+          document.getElementById("menuFormTitle").textContent = "Edit: " + item.name;
+          document.getElementById("amSubmitBtn").textContent = "Update Menu Item";
+          document.getElementById("cancelEditBtn").style.display = "inline-flex";
+          adminOverlay.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (btn.dataset.act === "del-menu") {
+          const item = menuItems.find(x => String(x.id) === String(id));
+          openConfirm("Delete Menu Item", `Are you sure you want to delete "${item ? item.name : "this item"}" from the menu?`, "Yes, Delete", () => {
+            menuItems = menuItems.filter(x => String(x.id) !== String(id));
+            save(KEYS.MENU, menuItems);
+            renderMenu();
+            renderAdmin();
+            showToast("Menu item deleted & saved.");
+          });
+        }
+      });
+
+      admBookBody.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-act='del-book']");
+        if (!btn || !isAdminLoggedIn) return;
+        const id = btn.dataset.id;
+        const rec = bookings.find(b => String(b.id) === String(id));
+        openConfirm("Delete Booking / Order", `Delete ${rec ? `${rec.type} (${rec.id}) for ${rec.name}` : "this record"}?`, "Yes, Delete", () => {
+          bookings = bookings.filter(b => String(b.id) !== String(id));
+          save(KEYS.BOOKINGS, bookings);
+          renderAdmin();
+          showToast("Booking / Order deleted.");
+        });
+      });
+
+      admBookBody.addEventListener("change", e => {
+        const sel = e.target.closest("select[data-act='status-book']");
+        if (!sel || !isAdminLoggedIn) return;
+        const b = bookings.find(x => String(x.id) === String(sel.dataset.id));
+        if (!b) return;
+        b.status = sel.value;
+        save(KEYS.BOOKINGS, bookings);
+        renderAdmin();
+        showToast(`Status updated to ${sel.value}`);
+      });
+
+      document.getElementById("yr").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
